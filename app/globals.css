@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette */
+  --brand: #d6212a;
+  --brand-deep: #c8102e;
+  --brand-glow: rgba(214, 33, 42, 0.45);
+  --ink: #0b0b0c;
+  --coal: #111113;
+  --smoke: #161616;
+  --paper: #ffffff;
+  --cream: #f8f6f2;
+  --wood: #a9702e;
+  --wood-light: #c99b5f;
+  --wood-dark: #8b5a2b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-ink: var(--ink);
+  --color-coal: var(--coal);
+  --color-smoke: var(--smoke);
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-wood: var(--wood);
+  --color-wood-light: var(--wood-light);
+  --color-wood-dark: var(--wood-dark);
+
+  --font-display: var(--font-bebas), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --animate-ball-bounce: ball-bounce 1.4s cubic-bezier(0.35, 0, 0.65, 1) infinite;
+  --animate-pulse-soft: pulse-soft 2.2s ease-in-out infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes ball-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Display headline utility */
+.font-display {
+  letter-spacing: 0.02em;
+}
+
+/* Glass panel used over dark hero imagery */
+.glass-dark {
+  background: rgba(17, 17, 19, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Red-to-black hero gradient */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(214, 33, 42, 0.28), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(169, 112, 46, 0.14), transparent 65%),
+    linear-gradient(160deg, #161616 0%, #0b0b0c 55%, #0b0b0c 100%);
+}
+
+.section-gradient {
+  background: linear-gradient(180deg, #0b0b0c 0%, #131315 100%);
+}
+
+/* Glow behind primary CTAs */
+.cta-glow {
+  box-shadow:
+    0 0 24px var(--brand-glow),
+    0 4px 14px rgba(0, 0, 0, 0.4);
+}
+.cta-glow:hover {
+  box-shadow:
+    0 0 42px var(--brand-glow),
+    0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Thin scrollbars for horizontal carousels */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--smoke) transparent;
+}
+
+/* Reduced motion: soften infinite animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
